@@ -5,9 +5,11 @@
 // ==========================================================
 const tracks = [
   { title: "Our Song", artist: "Lagu spesial untukmu ♡", src: "assets/music/shape-of-my-heart.mp3" },
-  { title: "love", artist: "Lagu spesial untukmu ♡", src: "assets/music/love.m4a" }
+  { title: "love", artist: "Lagu spesial untukmu ♡", src: "assets/music/love.m4a" },
+  { title: "About You", artist: "Lagu spesial untukmu ♡", src: "assets/music/about-you.m4a" }
 ];
 const audio = document.getElementById("backgroundMusic");
+audio.volume = 0.55;
 const playPause = document.getElementById("playPause");
 const trackTitle = document.getElementById("trackTitle");
 const trackArtist = document.getElementById("trackArtist");
@@ -97,7 +99,10 @@ playPause.addEventListener("click", toggleMusic);
 document.getElementById("musicFab").addEventListener("click", toggleMusic);
 document.getElementById("prevTrack").addEventListener("click", () => { loadTrack(trackIndex - 1); toggleMusic(); });
 document.getElementById("nextTrack").addEventListener("click", () => { loadTrack(trackIndex + 1); toggleMusic(); });
-audio.addEventListener("ended", () => { loadTrack(trackIndex + 1); toggleMusic(); });
+audio.addEventListener("ended", () => {
+  loadTrack(trackIndex + 1);
+  audio.play().catch(() => {});
+});
 const recordEl = document.querySelector(".record");
 const playlistCard = document.getElementById("playlistCard");
 function setPlayingUI(isPlaying) {
