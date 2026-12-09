@@ -295,9 +295,10 @@ if (themeToggle) {
   });
 }
 
-// 6. Jejak Kursor Berkilau (Sparkle Trail)
+// 6. Jejak Kursor Berkilau (hanya saat pakai mouse agar scroll di Android tetap mulus)
 let lastSparkle = 0;
 document.addEventListener("pointermove", (e) => {
+  if (e.pointerType && e.pointerType !== "mouse") return;
   const now = Date.now();
   if (now - lastSparkle < 110) return;
   lastSparkle = now;
