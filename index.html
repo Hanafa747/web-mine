@@ -733,6 +733,15 @@
             >
               📝 Bucket List
             </button>
+            <button
+              class="tab-btn"
+              type="button"
+              data-tab="photobooth"
+              role="tab"
+              aria-selected="false"
+            >
+              📸 Photobooth
+            </button>
           </div>
 
           <div class="tab-panel active" id="tab-coupons" role="tabpanel">
@@ -809,6 +818,42 @@
                 + Tambah
               </button>
             </form>
+          </div>
+
+          <div class="tab-panel" id="tab-photobooth" role="tabpanel">
+            <div class="frame-picker" id="framePicker">
+              <button class="frame-chip active" type="button" data-frame="pink">🌸 Pink Kawaii</button>
+              <button class="frame-chip" type="button" data-frame="polaroid">🎞️ Polaroid</button>
+              <button class="frame-chip" type="button" data-frame="starry">✨ Bintang</button>
+            </div>
+            <div class="booth-stage frame-pink" id="boothStage">
+              <video id="camVideo" autoplay playsinline muted class="hidden"></video>
+              <canvas id="photoCanvas" class="hidden"></canvas>
+              <div class="booth-placeholder" id="boothPlaceholder">
+                <span>📸</span>
+                <p>Tekan "Buka Kamera" untuk berfoto dengan bingkai lucu ♡</p>
+              </div>
+              <div class="booth-overlay" id="boothOverlay" aria-hidden="true">
+                <span class="bo-tape" id="boothTape"></span>
+                <span class="bo-tl">✿</span>
+                <span class="bo-tr">🎀</span>
+                <span class="bo-ml">✨</span>
+                <span class="bo-mr">♡</span>
+                <span class="bo-bl">🌸</span>
+                <span class="bo-br">💖</span>
+                <span class="bo-caption" id="boothCaption">for Belbel ♡</span>
+              </div>
+              <span class="booth-countdown hidden" id="boothCountdown">3</span>
+            </div>
+            <p class="booth-status" id="boothStatus" aria-live="polite"></p>
+            <div class="booth-actions">
+              <button class="primary-btn" id="openCamBtn" type="button">📷 Buka Kamera</button>
+              <button class="modal-nav-btn hidden" id="flipCamBtn" type="button">🔄 Balik</button>
+              <button class="primary-btn hidden" id="snapBtn" type="button">✨ Jepret!</button>
+              <button class="primary-btn hidden" id="savePhotoBtn" type="button">💾 Simpan ke Galeri</button>
+              <button class="modal-nav-btn hidden" id="sharePhotoBtn" type="button">📤 Bagikan</button>
+              <button class="modal-nav-btn hidden" id="retakeBtn" type="button">📸 Ulang</button>
+            </div>
           </div>
         </div>
       </section>

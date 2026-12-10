@@ -524,3 +524,235 @@ document.addEventListener("click", (e) => {
     playPop(480 + Math.random() * 180);
   }
 });
+
+
+// 13. Photobooth Berbingkai Lucu
+const boothStage = document.getElementById("boothStage");
+const camVideo = document.getElementById("camVideo");
+const photoCanvas = document.getElementById("photoCanvas");
+const boothPlaceholder = document.getElementById("boothPlaceholder");
+const boothOverlay = document.getElementById("boothOverlay");
+const boothCaption = document.getElementById("boothCaption");
+const boothCountdown = document.getElementById("boothCountdown");
+const boothStatus = document.getElementById("boothStatus");
+const openCamBtn = document.getElementById("openCamBtn");
+const flipCamBtn = document.getElementById("flipCamBtn");
+const snapBtn = document.getElementById("snapBtn");
+const savePhotoBtn = document.getElementById("savePhotoBtn");
+const sharePhotoBtn = document.getElementById("sharePhotoBtn");
+const retakeBtn = document.getElementById("retakeBtn");
+
+const BOOTH_FRAMES = {
+  pink: {
+    bg: "#ffd6e6", bg2: "#ffe8f2", dot: "#ffffff",
+    tl: "✿", tr: "🎀", ml: "✨", mr: "♡", bl: "🌸", br: "💖",
+    caption: "for Belbel ♡", accent: "#ff528e"
+  },
+  polaroid: {
+    bg: "#fffdf7", bg2: "#fff5f8", dot: "#ffd6e6",
+    tl: "📷", tr: "💌", ml: "✿", mr: "♥", bl: "🍓", br: "✨",
+    caption: "Hazim & Belbel · 03.03.26", accent: "#ff528e"
+  },
+  starry: {
+    bg: "#fff3b0", bg2: "#eadcff", dot: "#ffffff",
+    tl: "★", tr: "☁️", ml: "✦", mr: "🌙", bl: "✨", br: "💜",
+    caption: "my favorite person ✨", accent: "#9b5de5"
+  }
+};
+let activeFrame = "pink";
+let camStream = null;
+let facingMode = "user";
+
+document.querySelectorAll(".frame-chip").forEach((chip) => {
+  chip.addEventListener("click", () => {
+    activeFrame = chip.dataset.frame;
+    document.querySelectorAll(".frame-chip").forEach((c) => c.classList.toggle("active", c === chip));
+    if (boothStage) boothStage.className = `booth-stage frame-${activeFrame}`;
+    const cfg = BOOTH_FRAMES[activeFrame];
+    if (boothOverlay) {
+      ["tl", "tr", "ml", "mr", "bl", "br"].forEach((pos) => {
+        const el = boothOverlay.querySelector(`.bo-${pos}`);
+        if (el) el.textContent = cfg[pos];
+      });
+    }
+    if (boothCaption) boothCaption.textContent = cfg.caption;
+  });
+});
+
+async function startBoothCamera() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    if (boothStatus) boothStatus.textContent = "Browser tidak mendukung akses kamera (pastikan pakai HTTPS).";
+    return;
+  }
+  if (camStream) camStream.getTracks().forEach((t) => t.stop());
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode }, audio: false });
+    camVideo.srcObject = camStream;
+    camVideo.classList.toggle("is-mirrored", facingMode === "user");
+    camVideo.classList.remove("hidden");
+    photoCanvas.classList.add("hidden");
+    boothPlaceholder.classList.add("hidden");
+    boothOverlay.classList.remove("hidden");
+    openCamBtn.classList.add("hidden");
+    flipCamBtn.classList.remove("hidden");
+    snapBtn.classList.remove("hidden");
+    savePhotoBtn.classList.add("hidden");
+    if (sharePhotoBtn) sharePhotoBtn.classList.add("hidden");
+    retakeBtn.classList.add("hidden");
+    boothStatus.textContent = "Kamera aktif! Pilih bingkai lalu tekan Jepret ♡";
+  } catch {
+    boothStatus.textContent = "Izin kamera ditolak atau tidak tersedia di perangkat ini.";
+  }
+}
+
+function captureWithFrame() {
+  const W = 900, H = 1200, pad = 48, bottomPad = 148;
+  photoCanvas.width = W;
+  photoCanvas.height = H;
+  const ctx = photoCanvas.getContext("2d");
+  const cfg = BOOTH_FRAMES[activeFrame];
+
+  // 1. Latar gradasi + pola polkadot
+  const grad = ctx.createLinearGradient(0, 0, W, H);
+  grad.addColorStop(0, cfg.bg);
+  grad.addColorStop(1, cfg.bg2);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = cfg.dot;
+  for (let y = 20; y < H; y += 36) {
+    for (let x = 20; x < W; x += 36) {
+      ctx.beginPath();
+      ctx.arc(x + ((y / 36) % 2 ? 18 : 0), y, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // 2. Garis putus-putus & bingkai luar kartun
+  ctx.save();
+  ctx.setLineDash([12, 10]);
+  ctx.strokeStyle = cfg.accent;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(22, 22, W - 44, H - 44);
+  ctx.restore();
+
+  ctx.strokeStyle = "#5a2a42";
+  ctx.lineWidth = 12;
+  ctx.strokeRect(6, 6, W - 12, H - 12);
+
+  // 3. Area foto 3:4 terpotong rapi
+  const iw = W - pad * 2, ih = H - pad - bottomPad;
+  const vw = camVideo.videoWidth || 640, vh = camVideo.videoHeight || 480;
+  const scale = Math.max(iw / vw, ih / vh);
+  const sw = iw / scale, sh = ih / scale;
+  const sx = (vw - sw) / 2, sy = (vh - sh) / 2;
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.roundRect(pad, pad, iw, ih, 26);
+  ctx.clip();
+  if (facingMode === "user") {
+    ctx.translate(pad + iw, pad);
+    ctx.scale(-1, 1);
+    ctx.drawImage(camVideo, sx, sy, sw, sh, 0, 0, iw, ih);
+  } else {
+    ctx.drawImage(camVideo, sx, sy, sw, sh, pad, pad, iw, ih);
+  }
+  ctx.restore();
+
+  ctx.strokeStyle = "#5a2a42";
+  ctx.lineWidth = 7;
+  ctx.beginPath();
+  ctx.roundRect(pad, pad, iw, ih, 26);
+  ctx.stroke();
+
+  // 4. Selotip kartun di atas tengah
+  ctx.save();
+  ctx.translate(W / 2, 34);
+  ctx.rotate(-0.04);
+  ctx.fillStyle = "rgba(255, 243, 176, 0.94)";
+  ctx.strokeStyle = "#5a2a42";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.roundRect(-86, -18, 172, 36, 8);
+  ctx.fill();
+  ctx.stroke();
+  ctx.restore();
+
+  // 5. Stiker-stiker lucu di sekeliling bingkai
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
+  ctx.font = "54px sans-serif";
+  ctx.fillStyle = cfg.accent;
+  ctx.fillText(cfg.tl, 56, 62);
+  ctx.fillText(cfg.tr, W - 56, 62);
+  ctx.font = "44px sans-serif";
+  ctx.fillText(cfg.ml, 26, H * 0.44);
+  ctx.fillText(cfg.mr, W - 26, H * 0.44);
+  ctx.fillText(cfg.bl, 64, H - 72);
+  ctx.fillText(cfg.br, W - 64, H - 72);
+
+  // 6. Teks caption di bawah
+  ctx.fillStyle = "#5a2a42";
+  ctx.font = "bold 40px Fredoka, sans-serif";
+  ctx.fillText(cfg.caption, W / 2, H - 68);
+
+  camVideo.classList.add("hidden");
+  boothOverlay.classList.add("hidden");
+  photoCanvas.classList.remove("hidden");
+  snapBtn.classList.add("hidden");
+  flipCamBtn.classList.add("hidden");
+  savePhotoBtn.classList.remove("hidden");
+  if (sharePhotoBtn && navigator.share) sharePhotoBtn.classList.remove("hidden");
+  retakeBtn.classList.remove("hidden");
+  boothStatus.textContent = "Lucu banget! Tekan Simpan ke Galeri untuk mengunduh ♡";
+  launchBurst(window.innerWidth / 2, window.innerHeight * 0.5, 22);
+}
+
+if (openCamBtn) openCamBtn.addEventListener("click", startBoothCamera);
+if (flipCamBtn) flipCamBtn.addEventListener("click", () => {
+  facingMode = facingMode === "user" ? "environment" : "user";
+  startBoothCamera();
+});
+if (snapBtn) snapBtn.addEventListener("click", () => {
+  snapBtn.disabled = true;
+  let count = 3;
+  boothCountdown.textContent = String(count);
+  boothCountdown.classList.remove("hidden");
+  const timer = setInterval(() => {
+    count--;
+    if (count > 0) {
+      boothCountdown.textContent = String(count);
+    } else {
+      clearInterval(timer);
+      boothCountdown.classList.add("hidden");
+      snapBtn.disabled = false;
+      captureWithFrame();
+    }
+  }, 700);
+});
+if (retakeBtn) retakeBtn.addEventListener("click", startBoothCamera);
+if (savePhotoBtn) savePhotoBtn.addEventListener("click", () => {
+  photoCanvas.toBlob((blob) => {
+    if (!blob) return;
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.download = `belbel-hazim-${Date.now()}.png`;
+    link.href = url;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (boothStatus) boothStatus.textContent = "Foto tersimpan! Cek Galeri / folder Download di HP kamu ♡";
+  }, "image/png");
+});
+
+if (sharePhotoBtn) sharePhotoBtn.addEventListener("click", () => {
+  photoCanvas.toBlob(async (blob) => {
+    if (!blob || !navigator.share) return;
+    const file = new File([blob], `belbel-hazim-${Date.now()}.png`, { type: "image/png" });
+    try {
+      await navigator.share({ files: [file], title: "For Belbel ♡" });
+    } catch {}
+  }, "image/png");
+});

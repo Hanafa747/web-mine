@@ -1883,3 +1883,144 @@ button, a, .memory-card, .flower-card, .flip-card, .coupon-card, .wishlist-row {
   .modal-photo { max-height: 230px; }
   .modal-nav-btn { padding: 7px 12px; font-size: 0.8rem; }
 }
+
+
+/* ==========================================================
+   CUTE CARTOON PHOTOBOOTH
+   ========================================================== */
+.frame-picker {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.frame-chip {
+  background: var(--surface-tint);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: var(--display);
+  font-size: 0.8rem;
+  box-shadow: 0 2px 0 var(--ink);
+}
+.frame-chip.active {
+  background: var(--butter);
+}
+
+.booth-stage {
+  position: relative;
+  width: min(100%, 310px);
+  aspect-ratio: 3 / 4;
+  margin: 0 auto 12px;
+  border-radius: 22px;
+  border: 4px solid var(--ink);
+  padding: 18px 18px 48px;
+  background-color: #ffd6e6;
+  background-image: radial-gradient(#ffffff 2px, transparent 2px);
+  background-size: 16px 16px;
+  box-shadow: 0 8px 0 var(--ink);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+.booth-stage.frame-polaroid {
+  background-color: #fffdf7;
+  background-image: radial-gradient(#ffd6e6 1.8px, transparent 1.8px);
+  background-size: 18px 18px;
+  border-radius: 14px;
+}
+.booth-stage.frame-starry {
+  background-color: #fff3b0;
+  background-image:
+    radial-gradient(#ffffff 2px, transparent 2px),
+    linear-gradient(145deg, rgba(255, 243, 176, 0.85), rgba(234, 220, 255, 0.92));
+  background-size: 18px 18px, 100% 100%;
+}
+
+.booth-stage video,
+.booth-stage canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 2.5px solid var(--ink);
+  display: block;
+}
+.booth-stage video.is-mirrored {
+  transform: scaleX(-1);
+}
+
+.booth-placeholder {
+  text-align: center;
+  color: #5a2a42;
+  padding: 16px;
+}
+.booth-placeholder span { font-size: 2.6rem; display: block; margin-bottom: 6px; }
+.booth-placeholder p { margin: 0; font-size: 0.85rem; font-weight: 700; }
+
+.booth-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.bo-tl, .bo-tr, .bo-ml, .bo-mr, .bo-bl, .bo-br {
+  position: absolute;
+  font-size: 1.45rem;
+  filter: drop-shadow(0 2px 0 #ffffff);
+}
+.bo-tl { top: 8px; left: 10px; transform: rotate(-12deg); }
+.bo-tr { top: 8px; right: 10px; transform: rotate(12deg); }
+.bo-ml { top: 44%; left: 6px; font-size: 1.2rem; }
+.bo-mr { top: 44%; right: 6px; font-size: 1.2rem; }
+.bo-bl { bottom: 38px; left: 12px; transform: rotate(-10deg); }
+.bo-br { bottom: 38px; right: 12px; transform: rotate(10deg); }
+.bo-tape {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 78px;
+  height: 18px;
+  background: rgba(255, 243, 176, 0.92);
+  border: 2px solid #5a2a42;
+  border-radius: 4px;
+}
+.bo-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #5a2a42;
+}
+
+.booth-countdown {
+  position: absolute;
+  font-family: var(--display);
+  font-size: 4rem;
+  color: #ffffff;
+  text-shadow: 0 4px 0 #5a2a42;
+  animation: popIn 0.25s var(--bounce);
+}
+.booth-status {
+  min-height: 20px;
+  margin: 0 0 10px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+}
+.booth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.booth-actions .primary-btn {
+  padding: 10px 20px;
+  font-size: 0.92rem;
+}
