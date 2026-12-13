@@ -329,8 +329,46 @@
         <div class="section-heading">
           <p class="eyebrow">03 — LITTLE MOMENTS</p>
           <h2>Some lovely <em>memories.</em></h2>
+          <p>Satu kenangan manis bergantian secara acak — sentuh fotonya untuk memperbesar ♡</p>
         </div>
-        <div class="memory-grid">
+
+        <div class="memory-spotlight-wrap" id="memorySpotlightWrap">
+          <div class="spotlight-stack" aria-hidden="true">
+            <span class="stack-card stack-back-1"></span>
+            <span class="stack-card stack-back-2"></span>
+          </div>
+          <div class="spotlight-card" id="memorySpotlight">
+            <span class="spotlight-tape" aria-hidden="true"></span>
+            <span class="spotlight-doodle sd-tl" aria-hidden="true">✿</span>
+            <span class="spotlight-doodle sd-tr" aria-hidden="true">♡</span>
+            <button class="spotlight-photo-btn" id="spotlightPhotoBtn" type="button" aria-label="Perbesar foto kenangan">
+              <img class="spotlight-img" id="spotlightImg" src="assets/images/memories/1.jpg" alt="Kenangan kita" />
+            </button>
+            <div class="spotlight-meta">
+              <strong id="spotlightTitle">Kita segugus</strong>
+              <div class="spotlight-subrow">
+                <span class="spotlight-badge" id="spotlightBadge">#01 / 27</span>
+                <button class="spotlight-shuffle" id="spotlightShuffleBtn" type="button" title="Acak foto lain">🎲 Acak</button>
+              </div>
+              <div class="spotlight-progress" aria-hidden="true"><span id="spotlightBar"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="memories-more">
+          <button class="primary-btn" id="toggleMemoriesBtn" type="button">🖼️ Lihat Kenangan (27)</button>
+          <button class="modal-nav-btn memories-add-btn" id="togglePhotoUploadBtn" type="button">+ Tambah Foto 📸</button>
+        </div>
+
+        <form class="cloud-box hidden" id="photoUploadForm">
+          <p class="cloud-title">Tambah Kenangan Baru ♡</p>
+          <input type="text" id="photoTitleInput" placeholder="Judul kenangan (misal: Makan eskrim bareng)" maxlength="70" required>
+          <input type="file" id="photoFileInput" accept="image/*" required>
+          <button class="primary-btn" id="photoUploadSubmit" type="submit">Upload Foto 📸</button>
+          <p class="cloud-status" id="photoUploadStatus" aria-live="polite"></p>
+        </form>
+
+        <div class="memory-grid hidden" id="memoryGrid">
           <button class="memory-card" data-caption="1. Kita segugus">
             <img
               class="memory-photo"
@@ -624,17 +662,6 @@
             ><small>#27</small>
           </button>
         </div>
-        <div class="memories-more">
-          <button class="modal-nav-btn" id="toggleMemoriesBtn" type="button">Lihat semua kenangan (27 foto) ↓</button>
-          <button class="modal-nav-btn" id="togglePhotoUploadBtn" type="button">+ Tambah Foto 📸</button>
-        </div>
-        <form class="cloud-box hidden" id="photoUploadForm">
-          <p class="cloud-title">Tambah Kenangan Baru ♡</p>
-          <input type="text" id="photoTitleInput" placeholder="Judul kenangan (misal: Makan eskrim bareng)" maxlength="70" required>
-          <input type="file" id="photoFileInput" accept="image/*" required>
-          <button class="primary-btn" id="photoUploadSubmit" type="submit">Upload Foto 📸</button>
-          <p class="cloud-status" id="photoUploadStatus" aria-live="polite"></p>
-        </form>
       </section>
 
       <section class="music-section section-pad" id="music">

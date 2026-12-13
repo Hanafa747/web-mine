@@ -176,7 +176,7 @@ document.addEventListener("click", (e) => {
 });
 
 // Elemen muncul halus saat di-scroll
-const revealGroups = [".section-heading", ".flower-card", ".flip-card", ".envelope-wrap", ".memory-card", ".player-card", ".playlist-card", ".jar-illustration", "#shakeJar", ".jar-message", ".playbox", ".hug-card", ".footer > *"];
+const revealGroups = [".section-heading", ".flower-card", ".flip-card", ".envelope-wrap", ".memory-spotlight-wrap", ".player-card", ".playlist-card", ".jar-illustration", "#shakeJar", ".jar-message", ".playbox", ".hug-card", ".footer > *"];
 revealGroups.forEach((sel) => {
   document.querySelectorAll(sel).forEach((el, i) => {
     el.classList.add("reveal");
