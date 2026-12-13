@@ -4,8 +4,8 @@
 // Lalu tambahkan ke daftar tracks di bawah ini — playlist akan bertambah otomatis!
 // ==========================================================
 const tracks = [
-  { title: "Our Song", artist: "Lagu spesial untukmu ♡", src: "assets/music/shape-of-my-heart.mp3" },
   { title: "love", artist: "Lagu spesial untukmu ♡", src: "assets/music/love.m4a" },
+  { title: "Shape of My Heart", artist: "Lagu spesial untukmu ♡", src: "assets/music/shape-of-my-heart.mp3" },
   { title: "About You", artist: "Lagu spesial untukmu ♡", src: "assets/music/about-you.m4a" },
   { title: "Blue", artist: "Lagu spesial untukmu ♡", src: "assets/music/blue.m4a" },
   { title: "Bad", artist: "Lagu spesial untukmu ♡", src: "assets/music/bad.m4a" },
