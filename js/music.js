@@ -8,7 +8,8 @@ const tracks = [
   { title: "love", artist: "Lagu spesial untukmu ♡", src: "assets/music/love.m4a" },
   { title: "About You", artist: "Lagu spesial untukmu ♡", src: "assets/music/about-you.m4a" },
   { title: "Blue", artist: "Lagu spesial untukmu ♡", src: "assets/music/blue.m4a" },
-  { title: "Bad", artist: "Lagu spesial untukmu ♡", src: "assets/music/bad.m4a" }
+  { title: "Bad", artist: "Lagu spesial untukmu ♡", src: "assets/music/bad.m4a" },
+  { title: "Seasons", artist: "Lagu spesial untukmu ♡", src: "assets/music/seasons.m4a" }
 ];
 const audio = document.getElementById("backgroundMusic");
 audio.volume = 0.55;
