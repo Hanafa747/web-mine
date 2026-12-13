@@ -2085,3 +2085,26 @@ h1, h2, h3,
 .eyebrow {
   animation: none;
 }
+
+/* Ringkas galeri 6 foto di awal + tombol Lihat Semua */
+.memory-grid.is-collapsed .memory-card:nth-child(n+7) {
+  display: none;
+}
+.memories-more {
+  text-align: center;
+  margin-top: 28px;
+}
+.memories-more .modal-nav-btn {
+  padding: 10px 22px;
+  font-size: 0.92rem;
+}
+
+@media (max-width: 680px) {
+  .music-fab {
+    width: 42px;
+    height: 42px;
+    font-size: 1.08rem;
+    opacity: 0.85;
+  }
+  .music-fab.playing { opacity: 1; }
+}

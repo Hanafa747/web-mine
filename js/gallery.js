@@ -42,3 +42,17 @@ if (modalCardEl) {
     if (Math.abs(dx) > 45) openMemoryAt(currentMemoryIdx + (dx < 0 ? 1 : -1));
   }, { passive: true });
 }
+
+// Ringkas galeri foto (tampil 6 dulu, klik untuk lihat semua 27 foto)
+const memoryGrid = document.querySelector(".memory-grid");
+const toggleMemoriesBtn = document.getElementById("toggleMemoriesBtn");
+if (memoryGrid && toggleMemoriesBtn) {
+  memoryGrid.classList.add("is-collapsed");
+  toggleMemoriesBtn.addEventListener("click", () => {
+    const collapsed = memoryGrid.classList.toggle("is-collapsed");
+    toggleMemoriesBtn.textContent = collapsed
+      ? `Lihat semua kenangan (${memoryCards.length} foto) ↓`
+      : "Tampilkan lebih sedikit ↑";
+    if (!collapsed && typeof checkReveals === "function") checkReveals();
+  });
+}
