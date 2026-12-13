@@ -626,7 +626,15 @@
         </div>
         <div class="memories-more">
           <button class="modal-nav-btn" id="toggleMemoriesBtn" type="button">Lihat semua kenangan (27 foto) ↓</button>
+          <button class="modal-nav-btn" id="togglePhotoUploadBtn" type="button">+ Tambah Foto 📸</button>
         </div>
+        <form class="cloud-box hidden" id="photoUploadForm">
+          <p class="cloud-title">Tambah Kenangan Baru ♡</p>
+          <input type="text" id="photoTitleInput" placeholder="Judul kenangan (misal: Makan eskrim bareng)" maxlength="70" required>
+          <input type="file" id="photoFileInput" accept="image/*" required>
+          <button class="primary-btn" id="photoUploadSubmit" type="submit">Upload Foto 📸</button>
+          <p class="cloud-status" id="photoUploadStatus" aria-live="polite"></p>
+        </form>
       </section>
 
       <section class="music-section section-pad" id="music">
@@ -671,6 +679,17 @@
             🎵 Daftar Lagu (<span id="trackCount">0</span>)
           </p>
           <div class="playlist-list" id="playlistList"></div>
+          <div class="cloud-inline-action">
+            <button class="modal-nav-btn" id="toggleSongUploadBtn" type="button">+ Tambah Lagu 🎵</button>
+          </div>
+          <form class="cloud-box hidden" id="songUploadForm">
+            <p class="cloud-title">Tambah Lagu ke Daftar Putar ♡</p>
+            <input type="text" id="songTitleInput" placeholder="Judul lagu..." maxlength="60" required>
+            <input type="text" id="songArtistInput" placeholder="Nama penyanyi (opsional)" maxlength="50">
+            <input type="file" id="songFileInput" accept="audio/*" required>
+            <button class="primary-btn" id="songUploadSubmit" type="submit">Upload Lagu 🎶</button>
+            <p class="cloud-status" id="songUploadStatus" aria-live="polite"></p>
+          </form>
         </div>
       </section>
 
@@ -854,6 +873,7 @@
               <button class="modal-nav-btn hidden" id="flipCamBtn" type="button">🔄 Balik</button>
               <button class="primary-btn hidden" id="snapBtn" type="button">✨ Jepret!</button>
               <button class="primary-btn hidden" id="savePhotoBtn" type="button">💾 Simpan ke Galeri</button>
+              <button class="modal-nav-btn hidden" id="saveToCloudBtn" type="button">☁️ Ke Kenangan</button>
               <button class="modal-nav-btn hidden" id="sharePhotoBtn" type="button">📤 Bagikan</button>
               <button class="modal-nav-btn hidden" id="retakeBtn" type="button">📸 Ulang</button>
             </div>
@@ -911,10 +931,12 @@
         <button class="primary-btn" id="modalOkay">Simpan di hati ♡</button>
       </div>
     </div>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/main.js"></script>
     <script src="js/flowers.js"></script>
     <script src="js/gallery.js"></script>
     <script src="js/music.js"></script>
     <script src="js/gratitude.js"></script>
+    <script src="js/cloud.js"></script>
   </body>
 </html>

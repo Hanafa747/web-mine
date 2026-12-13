@@ -56,3 +56,30 @@ if (memoryGrid && toggleMemoriesBtn) {
     if (!collapsed && typeof checkReveals === "function") checkReveals();
   });
 }
+
+window.addMemoryCard = function (title, imageUrl) {
+  if (!memoryGrid) return;
+  const num = memoryCards.length + 1;
+  const btn = document.createElement("button");
+  btn.className = "memory-card";
+  btn.dataset.caption = `${num}. ${title}`;
+  const img = document.createElement("img");
+  img.className = "memory-photo";
+  img.src = imageUrl;
+  img.alt = title;
+  img.loading = "lazy";
+  const tape = document.createElement("span");
+  tape.className = "tape";
+  const strong = document.createElement("strong");
+  strong.textContent = title;
+  const small = document.createElement("small");
+  small.textContent = `#${String(num).padStart(2, "0")}`;
+  btn.append(img, tape, strong, small);
+  const idx = memoryCards.length;
+  btn.addEventListener("click", () => openMemoryAt(idx));
+  memoryCards.push(btn);
+  memoryGrid.appendChild(btn);
+  if (toggleMemoriesBtn && memoryGrid.classList.contains("is-collapsed")) {
+    toggleMemoriesBtn.textContent = `Lihat semua kenangan (${memoryCards.length} foto) ↓`;
+  }
+};

@@ -539,6 +539,7 @@ const openCamBtn = document.getElementById("openCamBtn");
 const flipCamBtn = document.getElementById("flipCamBtn");
 const snapBtn = document.getElementById("snapBtn");
 const savePhotoBtn = document.getElementById("savePhotoBtn");
+const saveToCloudBtn = document.getElementById("saveToCloudBtn");
 const sharePhotoBtn = document.getElementById("sharePhotoBtn");
 const retakeBtn = document.getElementById("retakeBtn");
 
@@ -597,6 +598,7 @@ async function startBoothCamera() {
     flipCamBtn.classList.remove("hidden");
     snapBtn.classList.remove("hidden");
     savePhotoBtn.classList.add("hidden");
+    if (saveToCloudBtn) saveToCloudBtn.classList.add("hidden");
     if (sharePhotoBtn) sharePhotoBtn.classList.add("hidden");
     retakeBtn.classList.add("hidden");
     boothStatus.textContent = "Kamera aktif! Pilih bingkai lalu tekan Jepret ♡";
@@ -703,6 +705,7 @@ function captureWithFrame() {
   snapBtn.classList.add("hidden");
   flipCamBtn.classList.add("hidden");
   savePhotoBtn.classList.remove("hidden");
+  if (saveToCloudBtn) { saveToCloudBtn.classList.remove("hidden"); saveToCloudBtn.disabled = false; }
   if (sharePhotoBtn && navigator.share) sharePhotoBtn.classList.remove("hidden");
   retakeBtn.classList.remove("hidden");
   boothStatus.textContent = "Lucu banget! Tekan Simpan ke Galeri untuk mengunduh ♡";
