@@ -23,6 +23,23 @@ const duration = document.getElementById("duration");
 const playlistList = document.getElementById("playlistList");
 const trackCount = document.getElementById("trackCount");
 let trackIndex = 0;
+let shuffleMode = false;
+const shuffleTrackBtn = document.getElementById("shuffleTrack");
+if (shuffleTrackBtn) {
+  shuffleTrackBtn.addEventListener("click", () => {
+    shuffleMode = !shuffleMode;
+    shuffleTrackBtn.classList.toggle("active", shuffleMode);
+    musicNote.textContent = shuffleMode ? "Mode acak lagu aktif 🔀" : "Mode urut lagu aktif ♡";
+  });
+}
+function nextTrackIndex(step = 1) {
+  if (shuffleMode && tracks.length > 1) {
+    let rnd;
+    do { rnd = Math.floor(Math.random() * tracks.length); } while (rnd === trackIndex);
+    return rnd;
+  }
+  return trackIndex + step;
+}
 
 function timeText(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
@@ -100,10 +117,10 @@ async function toggleMusic() {
 
 playPause.addEventListener("click", toggleMusic);
 document.getElementById("musicFab").addEventListener("click", toggleMusic);
-document.getElementById("prevTrack").addEventListener("click", () => { loadTrack(trackIndex - 1); toggleMusic(); });
-document.getElementById("nextTrack").addEventListener("click", () => { loadTrack(trackIndex + 1); toggleMusic(); });
+document.getElementById("prevTrack").addEventListener("click", () => { loadTrack(nextTrackIndex(-1)); toggleMusic(); });
+document.getElementById("nextTrack").addEventListener("click", () => { loadTrack(nextTrackIndex(1)); toggleMusic(); });
 audio.addEventListener("ended", () => {
-  loadTrack(trackIndex + 1);
+  loadTrack(nextTrackIndex(1));
   audio.play().catch(() => {});
 });
 const recordEl = document.querySelector(".record");

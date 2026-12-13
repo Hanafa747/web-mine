@@ -44,6 +44,14 @@ function updatePinDots() {
 function submitPin() {
   if (enteredPin === CONFIG.pin) {
     pinMessage.textContent = "Berhasil ♡";
+    const rememberPinCheck = document.getElementById("rememberPinCheck");
+    try {
+      if (rememberPinCheck && rememberPinCheck.checked) {
+        localStorage.setItem("digital_gift_unlocked", "1");
+      } else {
+        localStorage.removeItem("digital_gift_unlocked");
+      }
+    } catch {}
     launchBurst(window.innerWidth / 2, window.innerHeight / 2, 34);
     switchScreen(pinScreen, mainContent, () => {
       checkReveals();
@@ -222,16 +230,30 @@ navLinks.forEach((a) => {
   if (target) navObserver.observe(target);
 });
 
-// 1. Penghitung Hari Bersama sejak 3 Maret 2026
+// 1. Penghitung Hari Bersama sejak 21 Maret 2026 + Kejutan Tanggal 21 (Monthversary)
+const loveCounterEl = document.getElementById("loveCounter");
 const counterText = document.getElementById("counterText");
-const startDate = new Date("2026-03-03T00:00:00");
+const startDate = new Date("2026-03-21T00:00:00");
+let celebratedMonthversary = false;
 function updateLoveCounter() {
   if (!counterText) return;
-  const diff = Math.max(0, Date.now() - startDate.getTime());
+  const now = new Date();
+  const diff = Math.max(0, now.getTime() - startDate.getTime());
   const days = Math.floor(diff / 86400000);
   const hours = Math.floor((diff % 86400000) / 3600000);
   const mins = Math.floor((diff % 3600000) / 60000);
-  counterText.textContent = `Sudah ${days} hari, ${hours} jam, ${mins} menit sejak 3 Maret 2026 ♡`;
+  const months = (now.getFullYear() - 2026) * 12 + (now.getMonth() - 2);
+  if (now.getDate() === 21 && months >= 1) {
+    counterText.textContent = `🎉 Happy Monthversary ke-${months} bulan! (${days} hari sejak 21 Maret 2026) ♡`;
+    if (loveCounterEl) loveCounterEl.classList.add("is-anniversary");
+    if (!celebratedMonthversary && !mainContent.classList.contains("hidden")) {
+      celebratedMonthversary = true;
+      launchBurst(window.innerWidth / 2, window.innerHeight * 0.35, 24);
+    }
+  } else {
+    counterText.textContent = `Sudah ${days} hari, ${hours} jam, ${mins} menit sejak 21 Maret 2026 ♡`;
+    if (loveCounterEl) loveCounterEl.classList.remove("is-anniversary");
+  }
 }
 updateLoveCounter();
 setInterval(updateLoveCounter, 30000);
@@ -286,12 +308,40 @@ if (hugButton && hugStatus) {
 }
 
 
-// 5. Tombol Ganti Suasana (Strawberry Morning <-> Starry Night)
+// 5. Tombol Ganti Suasana (Strawberry Morning <-> Starry Night) + Simpan Preferensi
 const themeToggle = document.getElementById("themeToggle");
+function applySavedTheme() {
+  try {
+    const isNight = localStorage.getItem("digital_gift_theme") === "night";
+    document.body.classList.toggle("night-mode", isNight);
+    if (themeToggle) themeToggle.textContent = isNight ? "☀️" : "🌙";
+  } catch {}
+}
+applySavedTheme();
 if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     const night = document.body.classList.toggle("night-mode");
     themeToggle.textContent = night ? "☀️" : "🌙";
+    try { localStorage.setItem("digital_gift_theme", night ? "night" : "day"); } catch {}
+  });
+}
+
+// Auto-masuk jika "Ingat di perangkat ini" aktif + tombol Kunci kembali
+try {
+  if (localStorage.getItem("digital_gift_unlocked") === "1") {
+    welcomeScreen.classList.add("hidden");
+    pinScreen.classList.add("hidden");
+    mainContent.classList.remove("hidden");
+    setTimeout(checkReveals, 80);
+  }
+} catch {}
+const lockBtn = document.getElementById("lockBtn");
+if (lockBtn) {
+  lockBtn.addEventListener("click", () => {
+    try { localStorage.removeItem("digital_gift_unlocked"); } catch {}
+    enteredPin = "";
+    updatePinDots();
+    switchScreen(mainContent, welcomeScreen);
   });
 }
 
@@ -489,14 +539,21 @@ if (wishlistForm && wishlistInput) {
 saveAndRenderWishes();
 
 
-// 12. Efek Suara Kartun Lembut (Cute Pop Sound)
+// 12. Efek Suara Kartun Lembut (Tersimpan di localStorage)
 let sfxEnabled = true;
 let sfxCtx = null;
 const sfxToggle = document.getElementById("sfxToggle");
+try {
+  if (localStorage.getItem("digital_gift_sfx") === "0") {
+    sfxEnabled = false;
+    if (sfxToggle) sfxToggle.textContent = "🔇";
+  }
+} catch {}
 if (sfxToggle) {
   sfxToggle.addEventListener("click", () => {
     sfxEnabled = !sfxEnabled;
     sfxToggle.textContent = sfxEnabled ? "🔊" : "🔇";
+    try { localStorage.setItem("digital_gift_sfx", sfxEnabled ? "1" : "0"); } catch {}
   });
 }
 function playPop(freq = 540) {
@@ -552,7 +609,7 @@ const BOOTH_FRAMES = {
   polaroid: {
     bg: "#fffdf7", bg2: "#fff5f8", dot: "#ffd6e6",
     tl: "📷", tr: "💌", ml: "✿", mr: "♥", bl: "🍓", br: "✨",
-    caption: "Hazim & Belbel · 03.03.26", accent: "#ff528e"
+    caption: "Hazim & Belbel · 21.03.26", accent: "#ff528e"
   },
   starry: {
     bg: "#fff3b0", bg2: "#eadcff", dot: "#ffffff",

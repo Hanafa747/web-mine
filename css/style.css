@@ -2378,3 +2378,126 @@ body.night-mode .stack-back-2 { background: #4a2a5c; }
     font-size: 0.88rem !important;
   }
 }
+
+/* ==========================================================
+   REPEAT-VISIT COMFORT: Remember PIN, Monthversary, Mood Box, Shuffle
+   ========================================================== */
+.remember-pin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  font-weight: 700;
+  cursor: pointer;
+}
+.remember-pin input {
+  accent-color: var(--accent-deep);
+  width: 15px;
+  height: 15px;
+}
+
+.love-counter.is-anniversary {
+  background: var(--butter);
+  border-color: var(--ink);
+  animation: bob 2.2s ease-in-out infinite;
+}
+
+.mood-card {
+  width: min(100%, 490px);
+  margin: 12px auto 6px;
+  padding: 14px 16px;
+  background: var(--surface);
+  border: var(--border);
+  border-radius: 22px;
+  box-shadow: 0 6px 0 var(--ink);
+  text-align: center;
+}
+.mood-latest {
+  margin: 0 0 10px;
+  font-family: var(--display);
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.mood-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.mood-pill {
+  background: var(--surface-tint);
+  color: var(--ink);
+  border: 1.8px solid var(--ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--display);
+  font-size: 0.78rem;
+}
+.mood-pill.active {
+  background: var(--butter);
+  box-shadow: 0 2px 0 var(--ink);
+}
+.mood-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.mood-form select,
+.mood-form input {
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  padding: 7px 10px;
+  background: var(--surface-tint);
+  color: var(--ink);
+  font-size: 0.82rem;
+}
+.mood-form select { font-family: var(--display); flex-shrink: 0; }
+.mood-form input { flex: 1; min-width: 0; }
+.mood-send-btn {
+  padding: 7px 14px !important;
+  font-size: 0.82rem !important;
+  flex-shrink: 0;
+}
+
+.player-controls #shuffleTrack.active {
+  background: var(--butter);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 520px) {
+  .mood-form { flex-wrap: wrap; }
+  .mood-form input { flex: 1 1 140px; }
+}
+
+@media (max-width: 680px) {
+  .site-header nav {
+    flex-wrap: wrap !important;
+    gap: 5px;
+  }
+  .love-counter {
+    max-width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    text-align: center;
+    border-radius: 20px;
+    line-height: 1.35;
+  }
+  .mood-card {
+    width: 100%;
+    max-width: 100%;
+  }
+  .mood-form {
+    flex-wrap: wrap;
+  }
+  .mood-form input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .mood-send-btn {
+    width: 100%;
+  }
+}

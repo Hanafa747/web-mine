@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/style.css?v=5" />
   </head>
   <body>
     <div class="petals" id="petals" aria-hidden="true"></div>
@@ -109,6 +109,10 @@
           ><button data-key="0">0</button
           ><button data-key="submit" class="key-enter">♡</button>
         </div>
+        <label class="remember-pin">
+          <input type="checkbox" id="rememberPinCheck" checked />
+          <span>Ingat di perangkat ini (lewati PIN berikutnya) ♡</span>
+        </label>
       </div>
     </section>
 
@@ -136,6 +140,15 @@
           >
             🌙
           </button>
+          <button
+            class="theme-toggle"
+            id="lockBtn"
+            type="button"
+            aria-label="Kunci halaman"
+            title="Kunci kembali"
+          >
+            🔒
+          </button>
         </nav>
       </header>
 
@@ -154,8 +167,25 @@
         <div class="love-counter" id="loveCounter" aria-live="polite">
           <span class="counter-heart">♥</span>
           <span id="counterText"
-            >Menghitung hari bersama sejak 3 Maret 2026...</span
+            >Menghitung hari bersama sejak 21 Maret 2026...</span
           >
+        </div>
+        <div class="mood-card" id="moodCard">
+          <p class="mood-latest" id="moodLatest">✨ Tulis mood atau catatan hari ini untuk pasanganmu ♡</p>
+          <div class="mood-pills" id="moodPills">
+            <button class="mood-pill active" type="button" data-mood="🥰 Happy">🥰 Happy</button>
+            <button class="mood-pill" type="button" data-mood="🥺 Kangen">🥺 Kangen</button>
+            <button class="mood-pill" type="button" data-mood="😴 Capek">😴 Capek</button>
+            <button class="mood-pill" type="button" data-mood="🍗 Laper">🍗 Laper</button>
+          </div>
+          <form class="mood-form" id="moodForm">
+            <select id="moodSender" aria-label="Pengirim">
+              <option value="Belbel">Belbel</option>
+              <option value="Hazim">Hazim</option>
+            </select>
+            <input type="text" id="moodNoteInput" placeholder="Catatan singkat hari ini..." maxlength="80" required />
+            <button class="primary-btn mood-send-btn" type="submit">Kirim ♡</button>
+          </form>
         </div>
         <a class="scroll-cue" href="#bouquet"
           >Jelajahi hadiah ini <span>↓</span></a
@@ -684,7 +714,8 @@
             <button id="prevTrack" aria-label="Lagu sebelumnya">|◀</button
             ><button id="playPause" class="play-btn" aria-label="Putar musik">
               ▶</button
-            ><button id="nextTrack" aria-label="Lagu berikutnya">▶|</button>
+            ><button id="nextTrack" aria-label="Lagu berikutnya">▶|</button
+            ><button id="shuffleTrack" aria-label="Acak lagu" title="Mode acak lagu">🔀</button>
           </div>
           <div class="progress-row">
             <span id="currentTime">0:00</span
@@ -959,11 +990,11 @@
       </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/main.js?v=4"></script>
-    <script src="js/flowers.js?v=4"></script>
-    <script src="js/gallery.js?v=4"></script>
-    <script src="js/music.js?v=4"></script>
-    <script src="js/gratitude.js?v=4"></script>
-    <script src="js/cloud.js?v=4"></script>
+    <script src="js/main.js?v=5"></script>
+    <script src="js/flowers.js?v=5"></script>
+    <script src="js/gallery.js?v=5"></script>
+    <script src="js/music.js?v=5"></script>
+    <script src="js/gratitude.js?v=5"></script>
+    <script src="js/cloud.js?v=5"></script>
   </body>
 </html>

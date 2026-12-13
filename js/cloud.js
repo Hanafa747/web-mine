@@ -164,3 +164,62 @@ if (songUploadForm) {
     songUploadForm.reset();
   });
 }
+
+// 6. Mood & Catatan Hari Ini (Sinkron Supabase + fallback localStorage)
+const moodLatest = document.getElementById("moodLatest");
+const moodForm = document.getElementById("moodForm");
+const moodSender = document.getElementById("moodSender");
+const moodNoteInput = document.getElementById("moodNoteInput");
+let selectedMood = "🥰 Happy";
+
+document.querySelectorAll(".mood-pill").forEach((pill) => {
+  pill.addEventListener("click", () => {
+    selectedMood = pill.dataset.mood || "🥰 Happy";
+    document.querySelectorAll(".mood-pill").forEach((p) => p.classList.toggle("active", p === pill));
+  });
+});
+
+function showMoodBanner(sender, mood, note) {
+  if (!moodLatest) return;
+  moodLatest.textContent = `${mood} — ${sender}: "${note}" ♡`;
+}
+
+async function loadLatestMood() {
+  try {
+    const saved = JSON.parse(localStorage.getItem("digital_gift_mood") || "null");
+    if (saved && saved.note) showMoodBanner(saved.sender, saved.mood, saved.note);
+  } catch {}
+  if (!sb) return;
+  try {
+    const { data, error } = await sb
+      .from("mood_notes")
+      .select("*")
+      .order("created_at", { ascending: false })
+      .limit(1);
+    if (!error && Array.isArray(data) && data.length) {
+      const m = data[0];
+      showMoodBanner(m.sender, m.mood, m.note);
+    }
+  } catch {}
+}
+loadLatestMood();
+
+if (moodForm && moodNoteInput && moodSender) {
+  moodForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const note = moodNoteInput.value.trim();
+    const sender = moodSender.value || "Belbel";
+    if (!note) return;
+    showMoodBanner(sender, selectedMood, note);
+    try {
+      localStorage.setItem("digital_gift_mood", JSON.stringify({ sender, mood: selectedMood, note }));
+    } catch {}
+    moodNoteInput.value = "";
+    if (typeof launchBurst === "function") launchBurst(window.innerWidth / 2, window.innerHeight * 0.4, 14);
+    if (sb) {
+      try {
+        await sb.from("mood_notes").insert([{ sender, mood: selectedMood, note }]);
+      } catch {}
+    }
+  });
+}
