@@ -11,7 +11,7 @@
       href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/style.css?v=5" />
+    <link rel="stylesheet" href="css/style.css?v=7" />
   </head>
   <body>
     <div class="petals" id="petals" aria-hidden="true"></div>
@@ -124,15 +124,6 @@
           ><a href="#memories">Kenangan</a><a href="#music">Musik</a>
           <button
             class="theme-toggle"
-            id="sfxToggle"
-            type="button"
-            aria-label="Suara efek"
-            title="Matikan/nyalakan efek suara"
-          >
-            🔊
-          </button>
-          <button
-            class="theme-toggle"
             id="themeToggle"
             type="button"
             aria-label="Ganti tema pagi atau malam"
@@ -140,24 +131,10 @@
           >
             🌙
           </button>
-          <button
-            class="theme-toggle"
-            id="lockBtn"
-            type="button"
-            aria-label="Kunci halaman"
-            title="Kunci kembali"
-          >
-            🔒
-          </button>
         </nav>
       </header>
 
       <section class="hero section-pad" id="top">
-        <span class="hero-sticker s1" aria-hidden="true">♥</span>
-        <span class="hero-sticker s2" aria-hidden="true">★</span>
-        <span class="hero-sticker s3" aria-hidden="true">✿</span>
-        <span class="hero-sticker s4" aria-hidden="true">✦</span>
-        <div class="hero-badge">✨ spesial untukmu ✨</div>
         <p class="eyebrow">A GIFT MADE JUST FOR YOU</p>
         <h2>To the person who<br /><em>makes life better.</em></h2>
         <p class="section-intro">
@@ -171,7 +148,9 @@
           >
         </div>
         <div class="mood-card" id="moodCard">
-          <p class="mood-latest" id="moodLatest">✨ Tulis mood atau catatan hari ini untuk pasanganmu ♡</p>
+          <div class="mood-chats" id="moodChats" aria-live="polite">
+            <p class="mood-empty">✨ Tulis mood atau chat singkat untuk pasanganmu ♡</p>
+          </div>
           <div class="mood-pills" id="moodPills">
             <button class="mood-pill active" type="button" data-mood="🥰 Happy">🥰 Happy</button>
             <button class="mood-pill" type="button" data-mood="🥺 Kangen">🥺 Kangen</button>
@@ -242,76 +221,6 @@
             >0/5 dibuka</span
           >) ✧
         </p>
-      </section>
-
-      <section class="content-section section-pad" id="reasons">
-        <div class="section-heading">
-          <p class="eyebrow">✧ LITTLE REASONS ✧</p>
-          <h2>Why I <em>adore you.</em></h2>
-          <p>Sentuh kartunya satu per satu untuk membaliknya ♡</p>
-        </div>
-        <div class="flip-grid">
-          <button class="flip-card" type="button" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="flip-front">
-                <span class="flip-emoji">🌸</span>
-                <strong>Senyummu</strong>
-                <small>tap untuk buka ↻</small>
-              </span>
-              <span class="flip-back">
-                <p>
-                  Senyum kamu selalu bisa bikin capekku langsung hilang begitu
-                  saja.
-                </p>
-              </span>
-            </span>
-          </button>
-          <button class="flip-card" type="button" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="flip-front">
-                <span class="flip-emoji">☁️</span>
-                <strong>Kehadiranmu</strong>
-                <small>tap untuk buka ↻</small>
-              </span>
-              <span class="flip-back">
-                <p>
-                  Hal paling biasa pun jadi terasa seru kalau dijalanin bareng
-                  kamu.
-                </p>
-              </span>
-            </span>
-          </button>
-          <button class="flip-card" type="button" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="flip-front">
-                <span class="flip-emoji">🍓</span>
-                <strong>Caramu peduli</strong>
-                <small>tap untuk buka ↻</small>
-              </span>
-              <span class="flip-back">
-                <p>
-                  Perhatian kecil yang kamu kasih selalu bikin aku ngerasa
-                  disayang.
-                </p>
-              </span>
-            </span>
-          </button>
-          <button class="flip-card" type="button" aria-pressed="false">
-            <span class="flip-inner">
-              <span class="flip-front">
-                <span class="flip-emoji">✨</span>
-                <strong>Jadi dirimu</strong>
-                <small>tap untuk buka ↻</small>
-              </span>
-              <span class="flip-back">
-                <p>
-                  Kamu ga perlu jadi orang lain, versi dirimu sekarang sudah
-                  paling bikin aku jatuh hati.
-                </p>
-              </span>
-            </span>
-          </button>
-        </div>
       </section>
 
       <section class="letter-section section-pad" id="letter">
@@ -789,24 +698,6 @@
             <button
               class="tab-btn"
               type="button"
-              data-tab="game"
-              role="tab"
-              aria-selected="false"
-            >
-              🎮 Tangkap Hati
-            </button>
-            <button
-              class="tab-btn"
-              type="button"
-              data-tab="meter"
-              role="tab"
-              aria-selected="false"
-            >
-              💖 Love Meter
-            </button>
-            <button
-              class="tab-btn"
-              type="button"
               data-tab="wishlist"
               role="tab"
               aria-selected="false"
@@ -851,37 +742,6 @@
                 <span class="coupon-status">Klik untuk klaim ♡</span>
               </button>
             </div>
-          </div>
-
-          <div class="tab-panel" id="tab-game" role="tabpanel">
-            <div class="game-bar">
-              <span>Skor: <strong id="gameScore">0</strong></span>
-              <span>Waktu: <strong id="gameTime">15</strong>d</span>
-              <button
-                class="primary-btn game-start-btn"
-                id="startGameBtn"
-                type="button"
-              >
-                Mulai ▶
-              </button>
-            </div>
-            <div class="game-arena" id="gameArena">
-              <p class="game-hint" id="gameHint">
-                Tangkap minimal 10 hati dalam 15 detik untuk buka pesan rahasia
-                ♡
-              </p>
-            </div>
-          </div>
-
-          <div class="tab-panel" id="tab-meter" role="tabpanel">
-            <p class="meter-question">Seberapa sayang Hazim ke Belbel?</p>
-            <div class="meter-track">
-              <div class="meter-fill" id="meterFill"></div>
-            </div>
-            <p class="meter-value" id="meterValue">0%</p>
-            <button class="primary-btn" id="measureLoveBtn" type="button">
-              Ukur Sekarang 💖
-            </button>
           </div>
 
           <div class="tab-panel" id="tab-wishlist" role="tabpanel">
@@ -939,13 +799,11 @@
         </div>
       </section>
 
-      <section class="hug-section section-pad" id="hugSection">
-        <div class="hug-card">
-          <p class="eyebrow">VIRTUAL HUG</p>
-          <h2>Lagi kangen? <em>Peluk dulu!</em></h2>
-          <p class="hug-sub">
-            Tekan tombol di bawah kapan pun kamu butuh pelukan hangat dari jauh.
-          </p>
+      <footer class="footer section-pad" id="hugSection">
+        <div class="footer-heart">♡</div>
+        <h2>Made with <em>love.</em></h2>
+        <p>Semoga halaman kecil ini membuatmu tersenyum.</p>
+        <div class="footer-hug">
           <button class="primary-btn hug-btn" id="hugButton" type="button">
             Kirim peluk buat Hazim 🤗♡
           </button>
@@ -953,13 +811,11 @@
             Belum ada pelukan terkirim hari ini ✨
           </p>
         </div>
-      </section>
-
-      <footer class="footer section-pad">
-        <div class="footer-heart">♡</div>
-        <h2>Made with <em>love.</em></h2>
-        <p>Semoga halaman kecil ini membuatmu tersenyum.</p>
-        <a href="#top">Kembali ke atas ↑</a>
+        <div class="footer-utils">
+          <a href="#top">Kembali ke atas ↑</a>
+          <button class="modal-nav-btn" id="sfxToggle" type="button" aria-label="Suara efek">🔊 Suara</button>
+          <button class="modal-nav-btn" id="lockBtn" type="button" aria-label="Kunci halaman">🔒 Kunci</button>
+        </div>
         <small>made just for you · <span id="year"></span></small>
       </footer>
     </main>
@@ -990,11 +846,11 @@
       </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script src="js/main.js?v=5"></script>
-    <script src="js/flowers.js?v=5"></script>
-    <script src="js/gallery.js?v=5"></script>
-    <script src="js/music.js?v=6"></script>
-    <script src="js/gratitude.js?v=5"></script>
-    <script src="js/cloud.js?v=6"></script>
+    <script src="js/main.js?v=7"></script>
+    <script src="js/flowers.js?v=7"></script>
+    <script src="js/gallery.js?v=7"></script>
+    <script src="js/music.js?v=7"></script>
+    <script src="js/gratitude.js?v=7"></script>
+    <script src="js/cloud.js?v=7"></script>
   </body>
 </html>

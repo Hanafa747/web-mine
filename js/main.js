@@ -4,7 +4,7 @@
 // ==========================================================
 const CONFIG = {
   pin: "321",
-  petals: 18
+  petals: 8
 };
 
 const welcomeScreen = document.getElementById("welcomeScreen");
@@ -184,7 +184,7 @@ document.addEventListener("click", (e) => {
 });
 
 // Elemen muncul halus saat di-scroll
-const revealGroups = [".section-heading", ".flower-card", ".flip-card", ".envelope-wrap", ".memory-spotlight-wrap", ".player-card", ".playlist-card", ".jar-illustration", "#shakeJar", ".jar-message", ".playbox", ".hug-card", ".footer > *"];
+const revealGroups = [".section-heading", ".flower-card", ".envelope-wrap", ".memory-spotlight-wrap", ".player-card", ".playlist-card", ".jar-illustration", "#shakeJar", ".jar-message", ".playbox", ".footer > *"];
 revealGroups.forEach((sel) => {
   document.querySelectorAll(sel).forEach((el, i) => {
     el.classList.add("reveal");
@@ -229,6 +229,17 @@ navLinks.forEach((a) => {
   const target = document.querySelector(a.getAttribute("href"));
   if (target) navObserver.observe(target);
 });
+
+// Sembunyikan tombol musik melayang (♫) saat pemutar musik terlihat
+const musicSectionEl = document.getElementById("music");
+if (musicSectionEl && musicFab) {
+  const fabObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      musicFab.classList.toggle("is-near-player", entry.isIntersecting);
+    });
+  }, { threshold: 0.2 });
+  fabObserver.observe(musicSectionEl);
+}
 
 // 1. Penghitung Hari Bersama sejak 21 Maret 2026 + Kejutan Tanggal 21 (Monthversary)
 const loveCounterEl = document.getElementById("loveCounter");
@@ -400,87 +411,6 @@ couponCards.forEach((card, idx) => {
   });
 });
 
-// 9. Mini Game "Tangkap Hati" (15 detik)
-const startGameBtn = document.getElementById("startGameBtn");
-const gameArena = document.getElementById("gameArena");
-const gameScoreEl = document.getElementById("gameScore");
-const gameTimeEl = document.getElementById("gameTime");
-let gameTimer = null;
-let spawnTimer = null;
-
-function stopHeartGame(score) {
-  clearInterval(gameTimer);
-  clearInterval(spawnTimer);
-  gameTimer = null;
-  spawnTimer = null;
-  if (!gameArena || !startGameBtn) return;
-  gameArena.querySelectorAll(".game-heart").forEach((h) => h.remove());
-  startGameBtn.disabled = false;
-  startGameBtn.textContent = "Main Lagi ▶";
-  const hint = document.createElement("p");
-  hint.className = "game-hint";
-  hint.textContent = score >= 10
-    ? `Yeay ${score} hati tertangkap! Pesan rahasia: "Makasih udah selalu bikin Hazim bahagia, i love you more ♡"`
-    : `Skor kamu ${score} hati! Tangkap minimal 10 hati untuk buka pesan rahasia ya ♡`;
-  gameArena.appendChild(hint);
-  if (score >= 10) launchBurst(window.innerWidth / 2, window.innerHeight / 2, 26);
-}
-
-if (startGameBtn && gameArena) {
-  startGameBtn.addEventListener("click", () => {
-    if (gameTimer) return;
-    let score = 0;
-    let timeLeft = 15;
-    gameScoreEl.textContent = "0";
-    gameTimeEl.textContent = "15";
-    gameArena.innerHTML = "";
-    startGameBtn.disabled = true;
-    startGameBtn.textContent = "Semangat!";
-
-    spawnTimer = setInterval(() => {
-      const heart = document.createElement("button");
-      heart.type = "button";
-      heart.className = "game-heart";
-      heart.textContent = ["💖", "♡", "💗", "🌸"][Math.floor(Math.random() * 4)];
-      heart.style.left = `${8 + Math.random() * 78}%`;
-      heart.style.top = `${10 + Math.random() * 70}%`;
-      heart.addEventListener("click", (e) => {
-        e.stopPropagation();
-        score++;
-        gameScoreEl.textContent = String(score);
-        launchBurst(e.clientX, e.clientY, 6);
-        heart.remove();
-      });
-      gameArena.appendChild(heart);
-      setTimeout(() => heart.remove(), 1100);
-    }, 550);
-
-    gameTimer = setInterval(() => {
-      timeLeft--;
-      gameTimeEl.textContent = String(timeLeft);
-      if (timeLeft <= 0) stopHeartGame(score);
-    }, 1000);
-  });
-}
-
-// 10. Pengukur Sayang (Love Meter)
-const measureLoveBtn = document.getElementById("measureLoveBtn");
-const meterFill = document.getElementById("meterFill");
-const meterValue = document.getElementById("meterValue");
-if (measureLoveBtn && meterFill && meterValue) {
-  measureLoveBtn.addEventListener("click", () => {
-    meterFill.style.width = "0%";
-    meterValue.textContent = "Mengukur...";
-    setTimeout(() => {
-      meterFill.style.width = "100%";
-    }, 50);
-    setTimeout(() => {
-      meterValue.textContent = "∞% (Kebanyakan Sayang! 💖)";
-      launchBurst(window.innerWidth / 2, window.innerHeight * 0.55, 24);
-    }, 1500);
-  });
-}
-
 // 11. Bucket List Berdua
 const wishlistItemsEl = document.getElementById("wishlistItems");
 const wishlistForm = document.getElementById("wishlistForm");
@@ -546,13 +476,13 @@ const sfxToggle = document.getElementById("sfxToggle");
 try {
   if (localStorage.getItem("digital_gift_sfx") === "0") {
     sfxEnabled = false;
-    if (sfxToggle) sfxToggle.textContent = "🔇";
+    if (sfxToggle) sfxToggle.textContent = "🔇 Diam";
   }
 } catch {}
 if (sfxToggle) {
   sfxToggle.addEventListener("click", () => {
     sfxEnabled = !sfxEnabled;
-    sfxToggle.textContent = sfxEnabled ? "🔊" : "🔇";
+    sfxToggle.textContent = sfxEnabled ? "🔊 Suara" : "🔇 Diam";
     try { localStorage.setItem("digital_gift_sfx", sfxEnabled ? "1" : "0"); } catch {}
   });
 }

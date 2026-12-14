@@ -211,12 +211,13 @@ if (songUploadForm) {
   });
 }
 
-// 6. Mood & Catatan Hari Ini (Sinkron Supabase + fallback localStorage)
-const moodLatest = document.getElementById("moodLatest");
+// 6. Mood & Catatan Hari Ini — tampilkan 2 chat terbaru (Sinkron Supabase + fallback localStorage)
+const moodChatsEl = document.getElementById("moodChats");
 const moodForm = document.getElementById("moodForm");
 const moodSender = document.getElementById("moodSender");
 const moodNoteInput = document.getElementById("moodNoteInput");
 let selectedMood = "🥰 Happy";
+let recentMoods = [];
 
 document.querySelectorAll(".mood-pill").forEach((pill) => {
   pill.addEventListener("click", () => {
@@ -225,15 +226,33 @@ document.querySelectorAll(".mood-pill").forEach((pill) => {
   });
 });
 
-function showMoodBanner(sender, mood, note) {
-  if (!moodLatest) return;
-  moodLatest.textContent = `${mood} — ${sender}: "${note}" ♡`;
+function renderMoodChats(items) {
+  if (!moodChatsEl) return;
+  if (!Array.isArray(items) || !items.length) {
+    moodChatsEl.innerHTML = '<p class="mood-empty">✨ Tulis mood atau chat singkat untuk pasanganmu ♡</p>';
+    return;
+  }
+  moodChatsEl.innerHTML = "";
+  items.slice(-2).forEach((m) => {
+    const bubble = document.createElement("div");
+    const isHazim = String(m.sender || "").toLowerCase() === "hazim";
+    bubble.className = "mood-bubble " + (isHazim ? "is-hazim" : "is-belbel");
+    const who = document.createElement("strong");
+    who.textContent = `${m.sender} (${m.mood}):`;
+    const msg = document.createElement("span");
+    msg.textContent = m.note;
+    bubble.append(who, msg);
+    moodChatsEl.appendChild(bubble);
+  });
 }
 
 async function loadLatestMood() {
   try {
-    const saved = JSON.parse(localStorage.getItem("digital_gift_mood") || "null");
-    if (saved && saved.note) showMoodBanner(saved.sender, saved.mood, saved.note);
+    const saved = JSON.parse(localStorage.getItem("digital_gift_moods") || "null");
+    if (Array.isArray(saved) && saved.length) {
+      recentMoods = saved.slice(-2);
+      renderMoodChats(recentMoods);
+    }
   } catch {}
   if (!sb) return;
   try {
@@ -241,10 +260,10 @@ async function loadLatestMood() {
       .from("mood_notes")
       .select("*")
       .order("created_at", { ascending: false })
-      .limit(1);
+      .limit(2);
     if (!error && Array.isArray(data) && data.length) {
-      const m = data[0];
-      showMoodBanner(m.sender, m.mood, m.note);
+      recentMoods = data.slice().reverse();
+      renderMoodChats(recentMoods);
     }
   } catch {}
 }
@@ -256,9 +275,10 @@ if (moodForm && moodNoteInput && moodSender) {
     const note = moodNoteInput.value.trim();
     const sender = moodSender.value || "Belbel";
     if (!note) return;
-    showMoodBanner(sender, selectedMood, note);
+    recentMoods = [...recentMoods, { sender, mood: selectedMood, note }].slice(-2);
+    renderMoodChats(recentMoods);
     try {
-      localStorage.setItem("digital_gift_mood", JSON.stringify({ sender, mood: selectedMood, note }));
+      localStorage.setItem("digital_gift_moods", JSON.stringify(recentMoods));
     } catch {}
     moodNoteInput.value = "";
     if (typeof launchBurst === "function") launchBurst(window.innerWidth / 2, window.innerHeight * 0.4, 14);

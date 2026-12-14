@@ -2501,3 +2501,72 @@ body.night-mode .stack-back-2 { background: #4a2a5c; }
     width: 100%;
   }
 }
+
+/* ==========================================================
+   SIMPLIFIED & CLEAN UX: 2-Chat Mood, Footer Hug, Auto-Hide FAB
+   ========================================================== */
+.mood-chats {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-bottom: 12px;
+  text-align: left;
+}
+.mood-empty {
+  margin: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+.mood-bubble {
+  padding: 8px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 16px;
+  background: var(--surface-tint);
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.mood-bubble.is-hazim {
+  background: var(--butter);
+  align-self: flex-end;
+  max-width: 92%;
+}
+.mood-bubble.is-belbel {
+  background: var(--accent-light);
+  align-self: flex-start;
+  max-width: 92%;
+}
+.mood-bubble strong {
+  font-family: var(--display);
+  margin-right: 4px;
+}
+
+.footer-hug {
+  margin: 20px auto 8px;
+}
+.footer-utils {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 22px;
+}
+.footer-utils a {
+  margin: 0 !important;
+  padding: 7px 16px;
+  font-size: 0.85rem;
+}
+
+.music-fab {
+  transition: transform 0.25s var(--bounce), opacity 0.25s ease, box-shadow 0.2s;
+}
+.music-fab.is-near-player {
+  opacity: 0 !important;
+  pointer-events: none;
+  transform: scale(0.8);
+}
