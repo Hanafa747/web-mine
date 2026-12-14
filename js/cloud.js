@@ -10,6 +10,39 @@ function safeFileName(name) {
   return name.toLowerCase().replace(/[^a-z0-9.\-_]/g, "-");
 }
 
+// Lazy-load converter HEIC (foto iPhone) -> JPG agar tampil di semua HP & browser
+const heicCache = new Map();
+let heicLoaderPromise = null;
+function loadHeicConverter() {
+  if (window.heic2any) return Promise.resolve(window.heic2any);
+  if (heicLoaderPromise) return heicLoaderPromise;
+  heicLoaderPromise = new Promise((resolve, reject) => {
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+    s.onload = () => resolve(window.heic2any);
+    s.onerror = reject;
+    document.head.appendChild(s);
+  });
+  return heicLoaderPromise;
+}
+
+window.resolveHeicUrl = async function (url) {
+  if (!url || !/\.heic(\?|$)|\.heif(\?|$)/i.test(url)) return url;
+  if (heicCache.has(url)) return heicCache.get(url);
+  try {
+    const res = await fetch(url);
+    const blob = await res.blob();
+    const conv = await loadHeicConverter();
+    const out = await conv({ blob, toType: "image/jpeg", quality: 0.88 });
+    const jpgBlob = Array.isArray(out) ? out[0] : out;
+    const objUrl = URL.createObjectURL(jpgBlob);
+    heicCache.set(url, objUrl);
+    return objUrl;
+  } catch {
+    return url;
+  }
+};
+
 // 1. Toggle form upload foto & lagu
 const togglePhotoUploadBtn = document.getElementById("togglePhotoUploadBtn");
 const photoUploadForm = document.getElementById("photoUploadForm");
@@ -29,7 +62,10 @@ async function loadCloudContent() {
   try {
     const { data: mems } = await sb.from("memories").select("*").order("created_at", { ascending: true });
     if (Array.isArray(mems) && typeof window.addMemoryCard === "function") {
-      mems.forEach((m) => window.addMemoryCard(m.title, m.image_url));
+      for (const m of mems) {
+        const displayUrl = await window.resolveHeicUrl(m.image_url);
+        window.addMemoryCard(m.title, displayUrl);
+      }
     }
   } catch {}
   try {
@@ -86,9 +122,19 @@ if (photoUploadForm) {
       return;
     }
     photoUploadSubmit.disabled = true;
-    photoUploadStatus.textContent = "Mengupload foto... ♡";
-    const ext = safeFileName(file.name).split(".").pop() || "jpg";
-    const ok = await uploadMemoryBlob(file, ext, title, photoUploadStatus);
+    photoUploadStatus.textContent = "Memproses & mengupload foto... ♡";
+    let uploadFile = file;
+    let ext = safeFileName(file.name).split(".").pop() || "jpg";
+    if (/^(heic|heif)$/i.test(ext) || /heic|heif/i.test(file.type)) {
+      try {
+        photoUploadStatus.textContent = "Mengubah format foto iPhone (HEIC → JPG)... ♡";
+        const conv = await loadHeicConverter();
+        const out = await conv({ blob: file, toType: "image/jpeg", quality: 0.88 });
+        uploadFile = Array.isArray(out) ? out[0] : out;
+        ext = "jpg";
+      } catch {}
+    }
+    const ok = await uploadMemoryBlob(uploadFile, ext, title, photoUploadStatus);
     photoUploadSubmit.disabled = false;
     if (ok) {
       photoUploadStatus.textContent = "Berhasil! Foto sudah masuk ke Kenangan ♡";
